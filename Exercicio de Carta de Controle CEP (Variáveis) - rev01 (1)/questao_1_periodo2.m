@@ -43,6 +43,41 @@ plot(LMp, 'm')
 
 xlabel('tempo')
 ylabel('variaveis')
-legend('LSC', 'LIC', 'LM', 'LSCp', 'LICp', 'LMp')
+legend('Variaveis', 'LSC', 'LIC', 'LM', 'LSCp', 'LICp', 'LMp')
 %legend('LSC', 'LIC', 'LM')
 grid on
+
+% Deixando a Variavel apenas 1
+LSC_val = md + (3*(dp/sqrt(n)));
+LIC_val = md - (3*(dp/sqrt(n)));
+
+% Erro (3 * (dp / sqrt(n)))
+base = (dp / sqrt(n));
+erro = 3 * base;
+
+% Cp
+Cp = (LSC_val - LIC_val) / (6 * dp);
+
+% Cpk
+Cpk = min((LSC_val - md) / (3 * dp), (md - LIC_val) / (3 * dp));
+
+% Margem de erro (95%)
+margem_erro = 1.96 * base;
+
+% Classifica\u00e7\u00e3o do processo
+if Cp < 1
+    classificacao = "Processo incapaz";
+elseif Cp <= 1.33
+    classificacao = "Processo razoavelmente capaz";
+else
+    classificacao = "Processo altamente capaz";
+end
+
+printf("Media = %.4f\n", md);
+printf("Desvio padrao = %.4f\n", dp);
+printf("Limite Superior= %.4f\n", LSC_val);
+printf("Limite Inferior = %.4f\n", LIC_val);
+printf("Cp = %.4f\n", Cp);
+printf("Cpk = %.4f\n", Cpk);
+printf("Margem de erro = %.4f\n", margem_erro);
+printf("Classificacao: %s\n", classificacao);

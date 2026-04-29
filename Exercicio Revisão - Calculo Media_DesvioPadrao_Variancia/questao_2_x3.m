@@ -2,14 +2,14 @@ clc
 clear all
 close all
 
-%inser√ß√£o de variqaveis
+%inser????o de variqaveis
 %x = rand(1,25);
 x = [10.162182308193243 10.794284540683907 10.311215042044805 10.528533135506213 10.165648729499781 10.601981941401637 10.262971284540144 10.654079098476782 10.689214503140008 10.748151592823710]
-% CALCULO DA M√âDIA E DO DESVIO PADR√ÉO
+% CALCULO DA M?âDIA E DO DESVIO PADR?ÉO
 md = mean(x);
 dp = std(x);
 n = length(x)
-% EXCECU√á√ÉO/FORMA√á√ÉO DO PLOT
+% EXCECU?á?ÉO/FORMA?á?ÉO DO PLOT
 z = ones(1,n)
 
 LSC = md + (3*(dp/sqrt(n)))
@@ -44,14 +44,40 @@ plot(LM, 'r')
 xlabel('tempo')
 ylabel('variaveis')
 %legend('LSC', 'LIC', 'LM', 'LSCp', 'LICp', 'LMp')
-legend('LSC', 'LIC', 'LM')
+legend('Variaveis', 'LSC', 'LIC', 'LM')
 grid on
 
+% Deixando a Variavel apenas 1
+LSC_val = md + (3*(dp/sqrt(n)));
+LIC_val = md - (3*(dp/sqrt(n)));
 
+% Erro (3 * (dp / sqrt(n)))
+base = (dp / sqrt(n));
+erro = 3 * base;
 
+% Cp
+Cp = (LSC_val - LIC_val) / (6 * dp);
 
+% Cpk
+Cpk = min((LSC_val - md) / (3 * dp), (md - LIC_val) / (3 * dp));
 
+% Margem de erro (95%)
+margem_erro = 1.96 * base;
 
+% Classifica\u00e7\u00e3o do processo
+if Cp < 1
+    classificacao = "Processo incapaz";
+elseif Cp <= 1.33
+    classificacao = "Processo razoavelmente capaz";
+else
+    classificacao = "Processo altamente capaz";
+end
 
-
-
+printf("Media = %.4f\n", md);
+printf("Desvio padrao = %.4f\n", dp);
+printf("Limite Superior= %.4f\n", LSC_val);
+printf("Limite Inferior = %.4f\n", LIC_val);
+printf("Cp = %.4f\n", Cp);
+printf("Cpk = %.4f\n", Cpk);
+printf("Margem de erro = %.4f\n", margem_erro);
+printf("Classificacao: %s\n", classificacao);
