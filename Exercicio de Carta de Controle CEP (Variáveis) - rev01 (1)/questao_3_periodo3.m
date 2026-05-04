@@ -2,14 +2,14 @@ clc
 clear all
 close all
 
-%inser√ß√£o de variqaveis
+%inser????o de variqaveis
 %x = rand(1,25);
 x = [1005 1002 1003 1004 1000 1006 1002 1007 1004 1008 1007 1001 1006 1003 1006 1005 1002 1010 999 1005 1004 1003 1011 1002 1007 1004 1006 1003 1001 1012]
-% CALCULO DA M√âDIA E DO DESVIO PADR√ÉO
+% CALCULO DA M?âDIA E DO DESVIO PADR?ÉO
 md = mean(x);
 dp = std(x);
 n = length(x)
-% EXCECU√á√ÉO/FORMA√á√ÉO DO PLOT
+% EXCECU?á?ÉO/FORMA?á?ÉO DO PLOT
 z = ones(1,n)
 
 LSC = md + (3*(dp/sqrt(n)))

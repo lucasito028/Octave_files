@@ -2,14 +2,14 @@ clc
 clear all
 close all
 
-%inser√ß√£o de variqaveis
+%inser????o de variqaveis
 %x = rand(1,25);
 x = [803 804 800 803 814 796 805 801 810 806 799 803 808 812 814 802 801 814 795 809 800 804 811 819 798 805 807 803 811 818]
-% CALCULO DA M√âDIA E DO DESVIO PADR√ÉO
+% CALCULO DA M?âDIA E DO DESVIO PADR?ÉO
 md = mean(x);
 dp = std(x);
 n = length(x)
-% EXCECU√á√ÉO/FORMA√á√ÉO DO PLOT
+% EXCECU?á?ÉO/FORMA?á?ÉO DO PLOT
 z = ones(1,n)
 
 LSC = md + (3*(dp/sqrt(n)))
@@ -33,18 +33,18 @@ plot(LIC, 'r--')
 hold on
 plot(LM, 'r')
 hold on
-plot(LSCp, 'k--')
-hold on
-plot(LICp, 'k--')
-hold on
-plot(LMp, 'm')
+%plot(LSCp, 'k--')
+%hold on
+%plot(LICp, 'k--')
+%hold on
+%plot(LMp, 'm')
 
 
 
 xlabel('tempo')
 ylabel('variaveis')
-legend('Variaveis', 'LSC', 'LIC', 'LM', 'LSCp', 'LICp', 'LMp')
-%legend('LSC', 'LIC', 'LM')
+%legend('Variaveis', 'LSC', 'LIC', 'LM', 'LSCp', 'LICp', 'LMp')
+legend('Variaveis', 'LSC', 'LIC', 'LM')
 grid on
 
 % Deixando a Variavel apenas 1
